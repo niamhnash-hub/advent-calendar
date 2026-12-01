@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Niamh's Advent Calendar</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,.12) 0 2px, transparent 3px),
+        radial-gradient(circle at 80% 30%, rgba(255,255,255,.10) 0 2px, transparent 3px),
+        radial-gradient(circle at 35% 75%, rgba(255,255,255,.09) 0 2px, transparent 3px),
+        linear-gradient(145deg, #083b2d, #041f18);
+
+      color: #fff;
+      padding: 22px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .back {
+      display: inline-block;
+      color: #f6e3a1;
+      text-decoration: none;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    .back:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .tree {
+      font-size: 56px;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(2.2rem, 7vw, 4rem);
+      margin: 8px 0;
+      color: #f6e3a1;
+    }
+
+    .subtitle {
+      color: #e1ebe5;
+      margin-top: 8px;
+    }
+
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+    }
+
+    .door {
+      border: 2px solid #e8cf7a;
+      border-radius: 14px;
+      aspect-ratio: 1;
+      background: linear-gradient(145deg, #a52532, #701923);
+      color: #fff7dc;
+      font-size: 1.5rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(0,0,0,.25);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .door:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 9px 20px rgba(0,0,0,.35);
+    }
+
+    .door:focus {
+      outline: 3px solid #fff2ad;
+      outline-offset: 3px;
+    }
+
+    .door.opened {
+      background: linear-gradient(145deg, #26744b, #12472d);
+      color: #f6e3a1;
+    }
+
+    .task-box {
+      margin-top: 28px;
+      background: #fffaf0;
+      color: #173429;
+      border: 3px solid #e8cf7a;
+      border-radius: 20px;
+      padding: 28px 22px;
+      min-height: 160px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+
+    .task-placeholder {
+      color: #65746c;
+    }
+
+    .day-title {
+      color: #921f2b;
+      font-size: .85rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .task {
+      font-family: Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: bold;
+      line-height: 1.45;
+    }
+
+    .joint {
+      margin-top: 12px;
+      color: #26744b;
+      font-size: .9rem;
+      font-weight: bold;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 28px;
+      color: #d6e4da;
+      font-size: .85rem;
+    }
+
+    @media (max-width: 700px) {
+      .calendar {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .door {
+        font-size: 1.25rem;
+      }
+    }
+
+    @media (max-width: 400px) {
+      body {
+        padding: 14px;
+      }
+
+      .calendar {
+        gap: 8px;
+      }
+
+      .task-box {
+        padding: 20px 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <a href="index.html" class="back">← Back to our calendars</a>
+
+    <header>
+      <div class="tree">🎄</div>
+
+      <h1>Niamh's Advent Calendar</h1>
+
+      <p class="subtitle">
+        Open a door each day to reveal your little mission.
+      </p>
+    </header>
+
+    <section
+      class="calendar"
+      id="calendar"
+      aria-label="Niamh's Advent calendar">
+    </section>
+
+    <section
+      class="task-box"
+      id="taskBox"
+      aria-live="polite">
+
+      <div class="task-placeholder">
+        🎁 Choose a door to reveal your task
+      </div>
+
+    </section>
+
+    <div class="footer">
+      🎄 One little job closer to an organised house 🎄
+    </div>
+
+  </main>
+
+
+  <script>
+
+    const tasks = [
+
+      {
+        task: "Organise your bedside locker"
+      },
+
+      {
+        task: "Organise the hall table drawers"
+      },
+
+      {
+        task: "20 minutes sorting clothes in the office into keep, donate and throw out",
+        joint: true
+      },
+
+      {
+        task: "Organise the three food drawers"
+      },
+
+      {
+        task: "Clean and store the garden furniture properly, including washing the cushion covers"
+      },
+
+      {
+        task: "Clean and organise the linen cupboard. Match bedding sets and get rid of anything you don't use."
+      },
+
+      {
+        task: "Organise the area above the litterbox"
+      },
+
+      {
+        task: "20 minutes sorting clothes in the office into keep, donate and throw out",
+        joint: true
+      },
+
+      {
+        task: "Organise the cat drawer in the utility"
+      },
+
+      {
+        task: "Sort through the reusable bags"
+      },
+
+      {
+        task: "Organise the drawer in the dining room unit"
+      },
+
+      {
+        task: "20 minutes sorting clothes in the office into keep, donate and throw out",
+        joint: true
+      },
+
+      {
+        task: "Organise all the shoes in the house"
+      },
+
+      {
+        task: "Organise the bottom drawer of the chest of drawers in the utility"
+      },
+
+      {
+        task: "20 minutes sorting clothes in the office into keep, donate and throw out",
+        joint: true
+      },
+
+      {
+        task: "Organise under the bed"
+      },
+
+      {
+        task: "Clean and organise the freezer"
+      },
+
+      {
+        task: "Organise the second drawer of the chest of drawers in the utility"
+      },
+
+      {
+        task: "20 minutes organising the office into keep, donate and throw out",
+        joint: true
+      },
+
+      {
+        task: "Organise the top presses in Ruby's room",
+        joint: true
+      },
+
+      {
+        task: "Organise the shelves above the press in the dining room"
+      },
+
+      {
+        task: "20 minutes organising the office into keep, donate and throw out",
+        joint: true
+      },
+
+      {
+        task: "Organise the sunroom"
+      },
+
+      {
+        task: "Clean the fridge and throw away anything out of date"
+      }
+
+    ];
+
+
+    const calendar = document.getElementById("calendar");
+
+    const taskBox = document.getElementById("taskBox");
+
+
+    tasks.forEach((item, index) => {
+
+      const day = index + 1;
+
+      const button = document.createElement("button");
+
+      button.className = "door";
+
+      button.type = "button";
+
+      button.textContent = day;
+
+      button.setAttribute(
+        "aria-label",
+        "Open December " + day
+      );
+
+
+      button.addEventListener("click", function() {
+
+        button.classList.add("opened");
+
+        let jointMessage = "";
+
+        if (item.joint) {
+          jointMessage =
+            '<div class="joint">❤️ Today is a joint task with Paddy</div>';
+        }
+
+
+        taskBox.innerHTML =
+
+          '<div>' +
+
+            '<div class="day-title">' +
+              'December ' + day +
+            '</div>' +
+
+            '<div class="task">' +
+              item.task +
+            '</div>' +
+
+            jointMessage +
+
+          '</div>';
+
+      });
+
+
+      calendar.appendChild(button);
+
+    });
+
+  </script>
+
+</body>
+</html>

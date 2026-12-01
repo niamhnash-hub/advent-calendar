@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Advent Calendar</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.08) 0 2px, transparent 3px),
+        radial-gradient(circle at 80% 40%, rgba(255,255,255,0.07) 0 2px, transparent 3px),
+        linear-gradient(145deg, #0b3d2e, #06271e);
+      color: #fffaf0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 850px;
+      text-align: center;
+    }
+
+    .tree {
+      font-size: 64px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 7vw, 4.5rem);
+      margin: 0;
+      color: #f6e3a1;
+      letter-spacing: 1px;
+    }
+
+    .subtitle {
+      margin: 14px 0 40px;
+      font-family: Arial, sans-serif;
+      font-size: 1.05rem;
+      color: #e8eee8;
+    }
+
+    .calendars {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .calendar-card {
+      display: block;
+      text-decoration: none;
+      padding: 38px 24px;
+      min-height: 230px;
+      border-radius: 22px;
+      border: 2px solid #e8cf7a;
+      color: white;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .calendar-card:hover,
+    .calendar-card:focus {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 45px rgba(0,0,0,0.38);
+      outline: 3px solid #fff2ad;
+      outline-offset: 4px;
+    }
+
+    .niamh {
+      background: linear-gradient(145deg, #941f2b, #68151e);
+    }
+
+    .paddy {
+      background: linear-gradient(145deg, #1f7044, #104629);
+    }
+
+    .icon {
+      font-size: 55px;
+      display: block;
+      margin-bottom: 15px;
+    }
+
+    .name {
+      display: block;
+      font-size: 2rem;
+      font-weight: bold;
+      color: #fff4ca;
+      margin-bottom: 10px;
+    }
+
+    .open {
+      display: block;
+      font-family: Arial, sans-serif;
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    .footer {
+      margin-top: 38px;
+      font-family: Arial, sans-serif;
+      color: #dce7df;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .calendars {
+        grid-template-columns: 1fr;
+      }
+
+      .calendar-card {
+        min-height: 180px;
+        padding: 28px 20px;
+      }
+
+      .tree {
+        font-size: 50px;
+      }
+
+      .subtitle {
+        margin-bottom: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <div class="tree">🎄</div>
+
+    <h1>Our Advent Calendar</h1>
+
+    <p class="subtitle">
+      24 days. Two calendars. One much more organised house.
+    </p>
+
+    <div class="calendars">
+
+      <a class="calendar-card niamh" href="niamh.html">
+        <span class="icon">🎁</span>
+        <span class="name">Niamh</span>
+        <span class="open">Open your Advent calendar</span>
+      </a>
+
+      <a class="calendar-card paddy" href="paddy.html">
+        <span class="icon">🎅</span>
+        <span class="name">Paddy</span>
+        <span class="open">Open your Advent calendar</span>
+      </a>
+
+    </div>
+
+    <div class="footer">
+      🎄 A little job every day until Christmas 🎄
+    </div>
+
+  </main>
+
+</body>
+</html>
